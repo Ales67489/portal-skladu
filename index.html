@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <title>Portál skladu 2027</title>
+
+  <!-- Nastavení pro uložení jako aplikace (Android i iPhone) -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1b365d">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Sklad 2027">
+  <link rel="apple-touch-icon" href="icon.svg">
+
+  <style>
+    :root { --crop: 44px; }
+    @media (max-width: 600px) {
+      :root { --crop: 60px; } /* Na mobilu se lišta Googlu zalamuje na 2 řádky */
+    }
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100%;
+      overflow: hidden; background: #1b365d;
+    }
+    .app-wrap {
+      position: fixed; inset: 0; overflow: hidden; background: #f1f5f9;
+    }
+    .app-wrap iframe {
+      position: absolute;
+      top: calc(-1 * var(--crop));
+      left: 0;
+      width: 100%;
+      height: calc(100% + var(--crop));
+      border: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-wrap">
+    <iframe src="https://script.google.com/macros/s/AKfycbx2kBaRfKY9efrGbaG8mRhVmueuS2skU-4YsoqGdIQSAf8lR_wEwIIwVVCQSc3VYL3G/exec" allow="clipboard-write"></iframe>
+  </div>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>
